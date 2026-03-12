@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>QCM Histoire – Bac Pro (Mobile)</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 10px;
+    padding: 0;
+    background: #f7f7f7;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+  }
+
+  .question {
+    display: none;
+    background: white;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  button {
+    width: 100%;
+    padding: 12px;
+    margin: 6px 0;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    background: #e0e0e0;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+
+  button:hover {
+    background: #d5d5d5;
+  }
+
+  .feedback {
+    font-weight: bold;
+    margin-top: 10px;
+  }
+
+  .correct { color: green; }
+  .incorrect { color: red; }
+
+  #timer {
+    font-size: 1.1rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+
+  #progress {
+    width: 100%;
+    height: 15px;
+    background: #ddd;
+    border-radius: 10px;
+    margin-bottom: 15px;
+  }
+
+  #bar {
+    height: 100%;
+    width: 0%;
+    background: #4caf50;
+    border-radius: 10px;
+  }
+
+  #result {
+    text-align: center;
+    font-size: 1.2rem;
+    margin-top: 20px;
+  }
+
+  /* Mobile optimisations */
+  @media (max-width: 600px) {
+    h1 { font-size: 1.2rem; }
+    h3 { font-size: 1rem; }
+    button { font-size: 0.95rem; padding: 10px; }
+  }
+</style>
+</head>
+
+<body>
+
+<h1>QCM – Affirmation de grandes puissances après 1945</h1>
+
+<div id="timer">Temps : 0 s</div>
+
+<div id="progress"><div id="bar"></div></div>
+
+<script>
+let score = 0;
+let time = 0;
+
+let timer = setInterval(() => {
+  time++;
+  document.getElementById("timer").textContent = "Temps : " + time + " s";
+}, 1000);
+
+function check(num, correct) {
+  const feedback = document.getElementById("f" + num);
+
+  if (event.target.dataset.val === correct) {
+    feedback.textContent = "Bonne réponse !";
+    feedback.className = "feedback correct";
+    score++;
+
+    // Progress bar
+    document.getElementById("bar").style.width = (num * 10) + "%";
+
+    // Next question
+    const next = document.getElementById("q" + (num + 1));
+    if (next) {
+      next.style.display = "block";
+    } else {
+      clearInterval(timer);
+      document.getElementById("result").innerHTML =
+        "<h2>QCM terminé !</h2>" +
+        "<p>Score : <strong>" + score + "/10</strong></p>" +
+        "<p>Temps total : <strong>" + time + " secondes</strong></p>";
+    }
+
+  } else {
+    feedback.textContent = "Mauvaise réponse, essaie encore.";
+    feedback.className = "feedback incorrect";
+  }
+}
+</script>
+
+<!-- QUESTIONS (identiques à la version précédente) -->
+
+<div class="question" id="q1" style="display:block;">
+  <h3>1. En quelle année la CECA est-elle fondée ?</h3>
+  <button data-val="b" onclick="check(1,'b')">1951</button>
+  <button data-val="a" onclick="check(1,'b')">1945</button>
+  <button data-val="c" onclick="check(1,'b')">1957</button>
+  <button data-val="d" onclick="check(1,'b')">1992</button>
+  <div id="f1" class="feedback"></div>
+</div>
+
+<div class="question" id="q2">
+  <h3>2. Quel homme politique est considéré comme le père fondateur de la CECA ?</h3>
+  <button data-val="c" onclick="check(2,'c')">Robert Schuman</button>
+  <button data-val="a" onclick="check(2,'c')">Winston Churchill</button>
+  <button data-val="b" onclick="check(2,'c')">Charles de Gaulle</button>
+  <button data-val="d" onclick="check(2,'c')">Konrad Adenauer</button>
+  <div id="f2" class="feedback"></div>
+</div>
+
+<div class="question" id="q3">
+  <h3>3. Que se passe-t-il en 1957 dans la construction européenne ?</h3>
+  <button data-val="b" onclick="check(3,'b')">Traité de Rome : création de la CEE</button>
+  <button data-val="a" onclick="check(3,'b')">Création de la CECA</button>
+  <button data-val="c" onclick="check(3,'b')">Traité de Maastricht</button>
+  <button data-val="d" onclick="check(3,'b')">Élargissement à l’Est</button>
+  <div id="f3" class="feedback"></div>
+</div>
+
+<div class="question" id="q4">
+  <h3>4. En quelle année a lieu la conférence de Bandung ?</h3>
+  <button data-val="c" onclick="check(4,'c')">1955</button>
+  <button data-val="a" onclick="check(4,'c')">1947</button>
+  <button data-val="b" onclick="check(4,'c')">1951</button>
+  <button data-val="d" onclick="check(4,'c')">1961</button>
+  <div id="f4" class="feedback"></div>
+</div>
+
+<div class="question" id="q5">
+  <h3>5. Quel pays participe à la conférence de Bandung ?</h3>
+  <button data-val="a" onclick="check(5,'a')">Inde</button>
+  <button data-val="b" onclick="check(5,'a')">France</button>
+  <button data-val="c" onclick="check(5,'a')">États-Unis</button>
+  <button data-val="d" onclick="check(5,'a')">URSS</button>
+  <div id="f5" class="feedback"></div>
+</div>
+
+<div class="question" id="q6">
+  <h3>6. Quel rôle joue Gandhi dans l’indépendance de l’Inde ?</h3>
+  <button data-val="b" onclick="check(6,'b')">Il prône la non-violence et la désobéissance civile</button>
+  <button data-val="a" onclick="check(6,'b')">Il mène une lutte armée</button>
+  <button data-val="c" onclick="check(6,'b')">Il signe seul le traité d’indépendance</button>
+  <button data-val="d" onclick="check(6,'b')">Il devient président de l’Inde</button>
+  <div id="f6" class="feedback"></div>
+</div>
+
+<div class="question" id="q7">
+  <h3>7. En quelle année naît la République populaire de Chine ?</h3>
+  <button data-val="c" onclick="check(7,'c')">1949</button>
+  <button data-val="a" onclick="check(7,'c')">1945</button>
+  <button data-val="b" onclick="check(7,'c')">1947</button>
+  <button data-val="d" onclick="check(7,'c')">1954</button>
+  <div id="f7" class="feedback"></div>
+</div>
+
+<div class="question" id="q8">
+  <h3>8. En quelle année la Chine entre-t-elle au Conseil de sécurité de l’ONU ?</h3>
+  <button data-val="d" onclick="check(8,'d')">1971</button>
+  <button data-val="a" onclick="check(8,'d')">1949</button>
+  <button data-val="b" onclick="check(8,'d')">1955</button>
+  <button data-val="c" onclick="check(8,'d')">1966</button>
+  <div id="f8" class="feedback"></div>
+</div>
+
+<div class="question" id="q9">
+  <h3>9. Pourquoi parle-t-on d’un monde multipolaire ?</h3>
+  <button data-val="b" onclick="check(9,'b')">Plusieurs puissances se partagent l’influence mondiale</button>
+  <button data-val="a" onclick="check(9,'b')">Il n’y a plus qu’une seule puissance</button>
+  <button data-val="c" onclick="check(9,'b')">L’ONU dirige tous les États</button>
+  <button data-val="d" onclick="check(9,'b')">Les colonies réapparaissent</button>
+  <div id="f9" class="feedback"></div>
+</div>
+
+<div class="question" id="q10">
+  <h3>10. Que signifie « décolonisation » ?</h3>
+  <button data-val="b" onclick="check(10,'b')">Les colonies deviennent indépendantes</button>
+  <button data-val="a" onclick="check(10,'b')">Conquête de nouveaux territoires</button>
+  <button data-val="c" onclick="check(10,'b')">Création de la CEE</button>
+  <button data-val="d" onclick="check(10,'b')">Création de l’ONU</button>
+  <div id="f10" class="feedback"></div>
+</div>
+
+<div id="result"></div>
+
+</body>
+</html>
